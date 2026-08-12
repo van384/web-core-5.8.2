@@ -1,0 +1,334 @@
+/* ===== FONT ===== */
+/* font i downloaded so it works without internet */
+@font-face {
+  font-family: 'Roboto';
+  src: url('../font/roboto-v51-latin-regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+}
+
+/* ===== RESET ===== */
+/* reset - browsers add random spacing by default so i reset it to 0 first */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Roboto, sans-serif;
+}
+
+/* ===== PAGE ===== */
+/* mobile first - this is the base/small screen version */
+.page {
+  width: 320px;
+  min-height: 597px;
+  padding: 16px;
+}
+
+img {
+  max-width: 100%;
+}
+
+/* ===== HEADER ===== */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.header__brand {
+  display: flex;
+  align-items: center;
+}
+
+.header__menu-icon {
+  width: 40px;
+  height: 40px;
+  margin-right: 12px;
+}
+
+.header__divider {
+  width: 1px;
+  height: 24px;
+  background-color: #D9D9D9;
+  margin-right: 12px;
+}
+
+.header__logo {
+  width: 96px;
+}
+
+.header__icons {
+  display: flex;
+  align-items: center;
+}
+
+.header__phone-icon,
+.header__message-icon,
+.header__person-icon,
+.header__repair-icon {
+  width: 40px;
+  height: 40px;
+  margin-right: 16px;
+}
+
+.header__status-icon {
+  width: 40px;
+  height: 40px;
+}
+
+/* dont show these on small screens, only bigger ones */
+.header__phone-icon,
+.header__message-icon,
+.header__person-icon {
+  display: none;
+}
+
+.header__action {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  margin-right: 16px;
+}
+
+.header__action:last-child {
+  margin-right: 0;
+}
+
+/* only show icon on mobile, text comes back later on bigger screens */
+.header__action-text {
+  display: none;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+  color: #1B1C21;
+}
+
+/* ===== TITLE ===== */
+.title {
+  display: flex;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.title__highlight {
+  width: 4px;
+  height: 40px;
+  background-color: #41F6D7;
+  margin-right: 8px;
+}
+
+.title__text {
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 40px;
+  color: #1B1C21;
+}
+
+/* ===== TABS ===== */
+/* tabs - these scroll sideways on mobile since they dont all fit */
+.tabs {
+  position: relative;
+  display: flex;
+  overflow-x: auto;
+  white-space: nowrap;
+  margin-bottom: 16px;
+}
+
+.tabs__item {
+  color: #7E7E82;
+  background: none;
+  border: none;
+  padding: 8px 12px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+  margin-right: 24px;
+}
+
+.tabs__item--state--active {
+  background-color: #FFFFFF;
+  border: 2px solid #B8FFEC;
+  border-radius: 6px;
+}
+
+/* little fade so people know theres more tabs to scroll to */
+.tabs__fade {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 24px;
+  height: 40px;
+  background: linear-gradient(to right, rgba(255,255,255,0), rgba(255,255,255,1));
+  pointer-events: none;
+}
+
+/* ===== CARD ===== */
+/* card = the box with the text and photo */
+.card {
+  background-color: #F8F8F8;
+  padding: 16px;
+}
+
+.card__text {
+  width: 312px;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  color: #1B1C21;
+  margin-bottom: 16px;
+}
+
+/* hide 2nd paragraph on mobile, show it once screen gets bigger */
+.card__text--extra {
+  display: none;
+}
+
+.card__text--more {
+  display: none;
+}
+
+.card__link {
+  display: flex;
+  align-items: center;
+  color: #1B1C21;
+  text-decoration: none;
+  margin-bottom: 16px;
+}
+
+.card__link-icon {
+  margin-right: 4px;
+}
+
+
+/* ===================== */
+/* tablet size and up     */
+/* ===================== */
+@media (min-width: 768px) {
+  .page {
+    width: 784px;
+    min-height: 504px;
+  }
+
+  .card {
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .header__phone-icon,
+  .header__message-icon,
+  .header__person-icon {
+    display: block;
+    width: 40px;
+    height: 40px;
+  }
+
+  .card__text--extra {
+    display: block;
+  }
+}
+
+
+/* ===================== */
+/* desktop size and up    */
+/* ===================== */
+@media (min-width: 1024px) {
+
+  /* container gets bigger and centers itself, gave it some padding
+     so stuff doesnt touch the edges */
+  .page {
+    width: 100%;
+    max-width: 1121px;
+    min-height: 535px;
+    margin: 0 auto;
+    padding: 33px;
+  }
+
+  /* on mobile title and header stack, but on desktop theres enough
+     room to put them side by side instead */
+  .top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .title {
+    margin-bottom: 0;
+  }
+
+  .header {
+    margin-bottom: 0;
+  }
+
+  /* figma design doesnt show the menu/logo on desktop so hiding it */
+  .header__brand {
+    display: none;
+  }
+
+  .header__phone-icon,
+  .header__message-icon,
+  .header__person-icon {
+    display: none;
+  }
+
+  /* now show the text next to the icons since theres more space */
+  .header__action-text {
+    display: inline;
+  }
+
+  /* dont need the sideways scroll anymore, tabs just wrap to next line */
+  .tabs {
+    overflow-x: visible;
+    white-space: normal;
+    flex-wrap: wrap;
+  }
+
+  .tabs__fade {
+    display: none;
+  }
+
+  .tabs__item {
+    height: 40px;
+  }
+
+  /* on desktop "brands we repair" is the active one, not "devices we repair" */
+  .tabs__item--devices.tabs__item--state--active {
+    background-color: transparent;
+    border: none;
+  }
+
+  .tabs__item--brands {
+    background-color: #FFFFFF;
+    border: 2px solid #B8FFEC;
+    border-radius: 6px;
+  }
+
+  /* text on left, photo on right */
+  .card {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+
+  /* width goes here and not on card__text directly because card__text
+     is used on 2 different paragraphs - if i put the width on card__text
+     both paragraphs get their own separate box which messed up the spacing */
+  .card__content {
+    width: 490px;
+  }
+
+  .card__text--more {
+    display: inline;
+  }
+
+  .card__image {
+    width: 531px;
+    height: 307px;
+    object-fit: cover;
+    border-radius: 6px;
+  }
+}
