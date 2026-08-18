@@ -10,14 +10,7 @@
 
     <div class="page">
 
-        <!-- put title + header in one wrapper so I can put them
-        side by side later on desktop with flexbox -->
         <div class="top-row">
-            <div class="title">
-                <span class="title__highlight"></span>
-                <p class="title__text">Services and support</p>
-            </div>
-
             <div class="header">
                 <div class="header__brand">
                     <img src="images/menu-icon.svg" alt="Menu" class="header__menu-icon">
@@ -41,31 +34,42 @@
                     </a>
                 </div>
             </div>
+
+            <div class="title">
+                <span class="title__highlight"></span>
+                <p class="title__text">Services and support</p>
+            </div>
         </div>
 
-        <div class="tabs">
-            <button class="tabs__item tabs__item--brands">Brands we repair</button>
-            <button class="tabs__item tabs__item--devices tabs__item--state--active">Devices we repair</button>
-            <button class="tabs__item">Service prices</button>
-            <button class="tabs__item">Addresses of service centres</button>
-            <button class="tabs__item">Special prices</button>
-            <button class="tabs__item">Reviews</button>
-            <span class="tabs__fade"></span>
-        </div>
+        <!-- content area below the header: this is the light-grey panel
+        that holds the tabs and the card together -->
+        <div class="content">
 
-        <div class="card">
-            <div class="card__content">
-                <p class="card__text">We are an authorised service centre for Dell equipment repairs. Only with us can you repair your Dell laptop with the official manufacturer's warranty.</p>
-
-                <p class="card__text card__text--extra">We have been successfully operating since 1992 and have earned a reputation as a reliable partner<span class="card__text--more">, as evidenced by our large number of loyal customers. We take pride in the fact that clients come to us through recommendations and, in turn, recommend us to their family and friends.</span></p>
-
-                <a href="#" class="card__link">
-                    <img src="images/expand-icon.svg" alt="" class="card__link-icon">
-                    Read more
-                </a>
+            <div class="tabs">
+                <button class="tabs__item tabs__item--type--brands">Brands we repair</button>
+                <button class="tabs__item tabs__item--type--devices tabs__item--state--active">Devices we repair</button>
+                <button class="tabs__item">Service prices</button>
+                <button class="tabs__item">Addresses of service centres</button>
+                <button class="tabs__item">Special prices</button>
+                <button class="tabs__item">Reviews</button>
+                <span class="tabs__fade"></span>
             </div>
 
-            <img src="images/services-photo.png" alt="CPS office photo" class="card__image">
+            <div class="card">
+                <div class="card__content">
+                    <p class="card__text">We are an authorised service centre for Dell equipment repairs. Only with us can you repair your Dell laptop with the official manufacturer's warranty.</p>
+
+                    <p class="card__text card__text--visibility--extra">We have been successfully operating since 1992 and have earned a reputation as a reliable partner<span class="card__text--visibility--more">, as evidenced by our large number of loyal customers. We take pride in the fact that clients come to us through recommendations and, in turn, recommend us to their family and friends.</span></p>
+
+                    <a href="#" class="card__link">
+                        <img src="images/expand-icon.svg" alt="" class="card__link-icon">
+                        Read more
+                    </a>
+                </div>
+
+                <img src="images/services-photo.png" alt="CPS office photo" class="card__image">
+            </div>
+
         </div>
 
     </div>

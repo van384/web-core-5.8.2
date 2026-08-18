@@ -7,6 +7,20 @@
   font-style: normal;
 }
 
+@font-face {
+  font-family: 'Roboto';
+  src: url('../font/roboto-v51-latin-500.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Roboto';
+  src: url('../font/roboto-v51-latin-700.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+}
+
 /* ===== RESET ===== */
 /* reset - browsers add random spacing by default so i reset it to 0 first */
 * {
@@ -22,7 +36,7 @@ body {
 /* ===== PAGE ===== */
 /* mobile first - this is the base/small screen version */
 .page {
-  width: 320px;
+  width: 100%;
   min-height: 597px;
   padding: 16px;
 }
@@ -109,6 +123,8 @@ img {
 }
 
 /* ===== TITLE ===== */
+/* header comes first in the HTML now (see index.html), title is second
+   so it stacks below the header on mobile/tablet by default */
 .title {
   display: flex;
   align-items: center;
@@ -129,13 +145,29 @@ img {
   color: #1B1C21;
 }
 
+/* ===== CONTENT ===== */
+/* everything below the header (tabs + card) sits on this light-grey panel */
+/* per Figma inspector: First_block_background is 320x509 and the header
+   is 320x88 - 88 + 509 = 597, the full mobile frame height. So this grey
+   panel bleeds edge-to-edge (like the photo) and runs from right below
+   the header all the way to the bottom of the frame, NOT just an inset
+   box wrapping the tabs+card the way .page's padding would give it. */
+.content {
+  background-color: #F8F8F8;
+  width: calc(100% + 32px);
+  margin: 0 -16px;
+}
+
 /* ===== TABS ===== */
-/* tabs - these scroll sideways on mobile since they dont all fit */
+/* tabs - these scroll sideways on mobile since they dont all fit.
+   .content no longer gives us the page's 16px gutter for free (it's
+   full-bleed now), so tabs needs its own left/right padding. */
 .tabs {
   position: relative;
   display: flex;
   overflow-x: auto;
   white-space: nowrap;
+  padding: 16px 16px 0;
   margin-bottom: 16px;
 }
 
@@ -156,26 +188,31 @@ img {
   border-radius: 6px;
 }
 
-/* little fade so people know theres more tabs to scroll to */
+/* little fade so people know theres more tabs to scroll to.
+   matches the .content grey background (#F8F8F8) it sits on */
 .tabs__fade {
   position: absolute;
-  top: 0;
+  top: 16px;
   right: 0;
   width: 24px;
   height: 40px;
-  background: linear-gradient(to right, rgba(255,255,255,0), rgba(255,255,255,1));
+  background: linear-gradient(to right, rgba(248,248,248,0), rgba(248,248,248,1));
   pointer-events: none;
 }
 
 /* ===== CARD ===== */
-/* card = the box with the text and photo */
+/* card = the box with the text and photo. background now lives on
+   .content, .card just handles the content/image layout */
 .card {
-  background-color: #F8F8F8;
-  padding: 16px;
+  background-color: transparent;
+}
+
+.card__content {
+  padding: 0 16px 16px;
 }
 
 .card__text {
-  width: 312px;
+  width: auto;
   font-size: 14px;
   font-weight: 400;
   line-height: 20px;
@@ -184,11 +221,11 @@ img {
 }
 
 /* hide 2nd paragraph on mobile, show it once screen gets bigger */
-.card__text--extra {
+.card__text--visibility--extra {
   display: none;
 }
 
-.card__text--more {
+.card__text--visibility--more {
   display: none;
 }
 
@@ -204,19 +241,53 @@ img {
   margin-right: 4px;
 }
 
+/* .content is already full-bleed now, so the image just needs to fill
+   it at 100% - no extra negative margin needed here (that would
+   double-bleed it past the viewport edge and cause overflow). */
+.card__image {
+  display: block;
+  width: 100%;
+}
+
 
 /* ===================== */
 /* tablet size and up     */
 /* ===================== */
 @media (min-width: 768px) {
   .page {
-    width: 784px;
+    width: 100%;
+    max-width: 784px;
     min-height: 504px;
+  }
+
+  /* we only have measurements confirming the full-bleed background for
+     the 320px mobile frame - reset .content back to a normal inset box
+     at tablet+ until that's confirmed for these sizes too */
+  .content {
+    width: 100%;
+    margin: 0;
+  }
+
+  .tabs {
+    padding: 0;
   }
 
   .card {
     display: flex;
     justify-content: space-between;
+    padding: 16px;
+  }
+
+  .card__content {
+    padding: 0;
+  }
+
+  /* card is a flex row now, image sits beside the text instead of
+     bleeding full-width */
+  .card__image {
+    width: auto;
+    max-width: 100%;
+    margin: 0;
   }
 
   .header__phone-icon,
@@ -227,7 +298,7 @@ img {
     height: 40px;
   }
 
-  .card__text--extra {
+  .card__text--visibility--extra {
     display: block;
   }
 }
@@ -248,8 +319,11 @@ img {
     padding: 33px;
   }
 
-  /* on mobile title and header stack, but on desktop theres enough
-     room to put them side by side instead */
+  /* on mobile/tablet header stacks above title, but on desktop theres
+     enough room to put them side by side instead. `order` puts title
+     back on the left and header/nav on the right, matching the
+     approved desktop layout, without having to flip the HTML order
+     (which needs to stay header-then-title for mobile/tablet). */
   .top-row {
     display: flex;
     justify-content: space-between;
@@ -257,10 +331,12 @@ img {
   }
 
   .title {
+    order: 1;
     margin-bottom: 0;
   }
 
   .header {
+    order: 2;
     margin-bottom: 0;
   }
 
@@ -296,12 +372,12 @@ img {
   }
 
   /* on desktop "brands we repair" is the active one, not "devices we repair" */
-  .tabs__item--devices.tabs__item--state--active {
+  .tabs__item--type--devices.tabs__item--state--active {
     background-color: transparent;
     border: none;
   }
 
-  .tabs__item--brands {
+  .tabs__item--type--brands {
     background-color: #FFFFFF;
     border: 2px solid #B8FFEC;
     border-radius: 6px;
@@ -309,8 +385,6 @@ img {
 
   /* text on left, photo on right */
   .card {
-    display: flex;
-    justify-content: space-between;
     align-items: flex-start;
   }
 
@@ -321,7 +395,7 @@ img {
     width: 490px;
   }
 
-  .card__text--more {
+  .card__text--visibility--more {
     display: inline;
   }
 
