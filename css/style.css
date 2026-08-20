@@ -124,18 +124,34 @@ img {
 
 /* ===== TITLE ===== */
 /* header comes first in the HTML now (see index.html), title is second
-   so it stacks below the header on mobile/tablet by default */
+   so it stacks below the header on mobile/tablet by default.
+
+   kim's feedback (8/18): the grey background needs to start right
+   below the header and include the title, not start after it like
+   before. easiest fix without moving .title inside .content (which
+   would break the desktop order trick below) is to just give .title
+   the SAME grey full-bleed treatment as .content and remove the gap
+   between them - same color, touching edges, so it reads as one
+   continuous grey panel that happens to start at the title. */
 .title {
   display: flex;
   align-items: center;
-  margin-bottom: 24px;
+  background-color: #F8F8F8;
+  width: calc(100% + 32px);
+  margin: 0 -16px;
+  padding: 16px 16px 8px;
 }
 
 .title__highlight {
   width: 4px;
   height: 40px;
   background-color: #41F6D7;
+  /* was inset 16px because it sat inside .title's padding - pull it
+     back out with a negative margin so it's flush with the true left
+     edge instead, matching kim's note */
+  margin-left: -16px;
   margin-right: 8px;
+  flex-shrink: 0;
 }
 
 .title__text {
@@ -268,6 +284,19 @@ img {
     margin: 0;
   }
 
+  /* same reset for .title - still shares the grey background with
+     .content (they're still touching, no gap), just not bled past
+     .page's padding anymore */
+  .title {
+    width: 100%;
+    margin: 0;
+    padding: 16px 0 8px;
+  }
+
+  .title__highlight {
+    margin-left: 0;
+  }
+
   .tabs {
     padding: 0;
   }
@@ -333,6 +362,16 @@ img {
   .title {
     order: 1;
     margin-bottom: 0;
+    /* on desktop title sits beside the header instead of stacked above
+       .content, so undo the grey/bleed/padding treatment from the
+       smaller breakpoints */
+    background-color: transparent;
+    width: auto;
+    padding: 0;
+  }
+
+  .title__highlight {
+    margin-left: 0;
   }
 
   .header {
